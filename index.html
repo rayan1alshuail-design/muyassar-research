@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميسّر | الأبحاث والمقطع</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--navy:#15445A;--teal:#0DA9A6;--teal-d:#0A7774;--cream:#F4F1E8;--gold:#C1B489;--card:#FBFAF5;--body:#3D5866;--line:#E2DCCB}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--navy);font:17px/1.75 "Noto Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:"Cairo",Tahoma,sans-serif;margin:0;line-height:1.3}
+a{color:var(--teal-d)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:20px}
+
+/* الواجهة بالمقطع في الخلفية */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;background:var(--navy);color:var(--cream)}
+.bg{position:absolute;inset:0;pointer-events:none}
+.bg iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,68,90,.72),rgba(21,68,90,.9))}
+.hero .wrap{position:relative;padding-block:80px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.brand img{width:64px;height:64px;border-radius:16px}
+.brand b{font:800 34px "Cairo",sans-serif}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:800;max-width:16em}
+.hero h1 span{color:#5FD3CF}
+.hero p{font-size:clamp(17px,2.2vw,21px);color:#D7E6E9;max-width:40em;margin:18px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font:700 17px "Cairo",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.b1{background:var(--teal);color:#fff}
+.b2{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+.note{font-size:14px;color:#BFD5DA;margin-top:18px}
+
+section{padding-block:64px}
+.eyebrow{font:700 15px "Cairo",sans-serif;color:var(--teal-d);letter-spacing:0}
+section h2{font-size:clamp(26px,3.6vw,38px);margin:6px 0 10px}
+.lead{color:var(--body);max-width:46em;margin:0 0 28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px}
+.stat b{display:block;font:800 40px "Cairo",sans-serif;color:var(--teal-d);line-height:1.2}
+.stat span{color:var(--body)}
+.src{font-size:14px;color:#5C7480;margin-top:12px}
+
+.cat{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px;margin-bottom:22px}
+.cat-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:10px}
+.cat-h h3{font-size:26px}
+.tag{display:inline-block;background:#E3F3F2;color:var(--teal-d);border-radius:999px;padding:2px 14px;font:700 14px "Cairo",sans-serif}
+.what{margin:0 0 16px;color:var(--navy)}
+.refs{display:grid;gap:14px}
+.ref{border-right:5px solid var(--teal);background:#fff;border-radius:14px;padding:16px 18px}
+.ref h4{margin:0 0 6px;font:700 17px "Cairo",sans-serif}
+.ref .cite{direction:ltr;text-align:left;font-size:14px;color:#5C7480;margin:0 0 8px}
+.ref p{margin:0;color:var(--body)}
+.ref a{display:inline-block;margin-top:8px;font-weight:700}
+
+.dark{background:var(--navy);color:var(--cream)}
+.dark .eyebrow{color:var(--gold)}
+.dark .lead,.dark p{color:#D7E6E9}
+.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.cmp th{background:var(--navy);color:var(--cream);font-family:"Cairo",sans-serif}
+.cmp td.us{background:#E3F3F2;font-weight:700}
+.scroll{overflow-x:auto;border-radius:16px}
+footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bg" id="bg" aria-hidden="true"></div>
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="brand"><img src="logo.svg" alt=""><b>ميسّر</b></div>
+    <h1>كل طالب يستاهل درس <span>يفهمه</span></h1>
+    <p>ميسّر مساعد دمج صفي بالذكاء الاصطناعي: المعلم يرفع الدرس مرة، وميسّر يجهّز منه أربع نسخ لطلاب الدمج في الصفوف من الرابع إلى السادس، ومع كل نسخة اختبار. هنا تلقى الأبحاث اللي بنينا عليها كل نسخة، والمقطع التعريفي.</p>
+    <div class="btns">
+      <a class="btn b1" id="watch" href="#" target="_blank" rel="noopener">شاهد المقطع بالصوت</a>
+      <a class="btn b2" href="#research">الأبحاث المستخدمة</a>
+    </div>
+    <p class="note" id="vnote">المقطع يشتغل في الخلفية بدون صوت.</p>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="numbers">
+  <div class="eyebrow">ليش ميسّر</div>
+  <h2>الأرقام اللي انطلقنا منها</h2>
+  <p class="lead">أرقام وزارة التعليم عن الطلاب ذوي الإعاقة في مدارسها.</p>
+  <div class="stats">
+    <div class="stat"><b>٩٩٬٠٢٦</b><span>طالب وطالبة من ذوي الإعاقة في مدارس وزارة التعليم</span></div>
+    <div class="stat"><b>٤٣٪</b><span>منهم في المرحلة الابتدائية (٤٢٬٦٣٨)</span></div>
+    <div class="stat"><b>٣٢٪</b><span>صعوبات تعلم، وهي أكبر فئة، ثم الذهنية ٢١٪ والتوحد ١١٪</span></div>
+    <div class="stat"><b>٦٩٪</b><span>نسبة الفئات الأربع اللي يغطيها ميسّر (مع البصرية ٥٪)</span></div>
+  </div>
+  <p class="src">المصدر: تقرير وزارة التعليم كما نشرته صحيفة الوطن، ١٧ مارس ٢٠٢٥ (<a href="https://www.alwatan.com.sa/article/1162532" target="_blank" rel="noopener">الرابط</a>، و<a href="https://www.alwatan.com.sa/article/1163829" target="_blank" rel="noopener">رابط نسبة البصرية</a>).</p>
+</section>
+
+<section class="wrap" id="research">
+  <div class="eyebrow">الأبحاث المستخدمة</div>
+  <h2>ليش كل نسخة جات بهذا الشكل</h2>
+  <p class="lead">تحت كل فئة: وش يتغير في نسختها داخل ميسّر، والبحث اللي استندنا عليه، ووين استخدمناه بالضبط.</p>
+
+  <article class="cat">
+    <div class="cat-h"><h3>متلازمة داون والإعاقة الذهنية البسيطة</h3><span class="tag">نسخة «داون»</span></div>
+    <p class="what"><b>في ميسّر:</b> جمل من ٥ إلى ٨ كلمات، فكرة وحدة في كل جزء، أيقونة كبيرة لكل فكرة، وأسئلة بثلاث خيارات وتلميح.</p>
+    <div class="refs">
+      <div class="ref"><h4>الذاكرة البصرية نقطة قوة، والذاكرة اللفظية القصيرة صعبة</h4>
+        <p class="cite">Buckley, S. (2012). The Down syndrome phenotype: implications for effective early intervention and education. Down Syndrome Education International.</p>
+        <p>تلخص الباحثة ملف التعلم عند متلازمة داون: صعوبة في الذاكرة العاملة اللفظية، وقوة في الذاكرة والمعالجة البصرية. <b>استخدمناه في:</b> إضافة أيقونة لكل فكرة، وتقصير الجمل حتى لا يحمّل الطالب ذاكرته السمعية فوق طاقتها.</p>
+        <a href="https://www.dsmig.org.uk/wp-content/uploads/2016/01/Handout-Buckley-greyscale.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>
+      <div class="ref"><h4>معايير النص السهل للإعاقة الذهنية</h4>
+        <p class="cite">Inclusion Europe (2010). Information for all: European standards for making information easy to read and understand.</p>
+        <p>معايير أوروبية لكتابة نص يفهمه ذوو الإعاقة الذهنية: كلمات بسيطة، جملة قصيرة، فكرة وحدة في كل جملة، وترتيب واضح. <b>استخدمناه في:</b> تعليمات الذكاء الاصطناعي اللي تكتب نسخة داون.</p>
+        <a href="https://www.inclusion-europe.eu/wp-content/uploads/2017/06/EN_Information_for_all.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>
+    </div>
+  </article>
+
+  <article class="cat">
+    <div class="cat-h"><h3>الإعاقة البصرية</h3><span class="tag">نسخة «بصرية»</span></div>
+    <p class="what"><b>في ميسّر:</b> الدرس يُقرأ بصوت جزء جزء، كل صورة أو جدول في الدرس له وصف بالكلام، والطالب يجاوب على الاختبار بصوته من خيارات قصيرة نطقها مختلف.</p>
+    <div class="refs">
+      <div class="ref"><h4>إرشادات وصف الصور في المواد التعليمية</h4>
+        <p class="cite">NCAM (WGBH) &amp; DIAGRAM Center (Benetech). Image Description Guidelines; Guidelines for Describing STEM Images.</p>
+        <p>إرشادات مبنية على تجارب مع طلاب ومختصين مكفوفين: الوصف يكون قصيراً، مرتباً من العام للتفصيل، ويركز على المعلومة اللي تحملها الصورة. <b>استخدمناه في:</b> طريقة كتابة «وصف الصور» داخل نسخة البصرية، ومنع عبارات مثل «انظر إلى الشكل».</p>
+        <a href="https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images" target="_blank" rel="noopener">افتح المصدر</a></div>
+    </div>
+  </article>
+
+  <article class="cat">
+    <div class="cat-h"><h3>اضطراب طيف التوحد</h3><span class="tag">نسخة «توحد»</span></div>
+    <p class="what"><b>في ميسّر:</b> جدول في أول الدرس يوضح عدد الأجزاء والأسئلة، نفس الترتيب في كل جزء، لغة حرفية بدون تشبيهات أو مجاز، علامة «خلصت هذا الجزء»، وألوان هادئة.</p>
+    <div class="refs">
+      <div class="ref"><h4>الدعم البصري والجداول ممارسات مثبتة</h4>
+        <p class="cite">Steinbrenner, J. R., et al. (2020). Evidence-based practices for children, youth, and young adults with autism. NCAEP, UNC Chapel Hill.</p>
+        <p>مراجعة شاملة حددت ٢٨ ممارسة مثبتة بالأدلة، منها الدعم البصري. <b>استخدمناه في:</b> جدول الدرس المرئي وعلامة «خلصت» اللي تبيّن للطالب وش باقي.</p>
+        <a href="https://ncaep.fpg.unc.edu/wp-content/uploads/EBP-Report-2020.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>
+      <div class="ref"><h4>فهم اللغة المجازية أصعب</h4>
+        <p class="cite">Kalandadze, T., Norbury, C., Nærland, T., &amp; Næss, K.-A. B. (2018). Figurative language comprehension in individuals with autism spectrum disorder: A meta-analytic review. Autism, 22(2), 99–117.</p>
+        <p>تحليل لـ٤١ دراسة: أداء أصحاب التوحد في فهم اللغة المجازية أضعف من أقرانهم. <b>استخدمناه في:</b> منع التشبيهات والمجاز والأسئلة البلاغية ونفي «ليس» في أسئلة نسخة التوحد.</p>
+        <a href="https://doi.org/10.1177/1362361316668652" target="_blank" rel="noopener">افتح المصدر</a></div>
+    </div>
+  </article>
+
+  <article class="cat">
+    <div class="cat-h"><h3>صعوبات التعلم</h3><span class="tag">نسخة «صعوبات تعلم»</span></div>
+    <p class="what"><b>في ميسّر:</b> الدرس مقسّم لخطوات مرقّمة، الكلمات المهمة مميّزة بلون، تلميح لكل سؤال، وزر «اسمع الدرس».</p>
+    <div class="refs">
+      <div class="ref"><h4>تقسيم المهمة والتدريس المباشر</h4>
+        <p class="cite">Swanson, H. L. (1999). Reading research for students with LD: A meta-analysis of intervention outcomes. Journal of Learning Disabilities, 32(6), 504–532.</p>
+        <p>تحليل لـ٩٢ دراسة: أعلى أثر على الفهم القرائي كان لدمج تدريس الاستراتيجيات مع التدريس المباشر، ومن مكوناته تقسيم المهمة وتسلسلها. <b>استخدمناه في:</b> الخطوات المرقّمة والتلميحات.</p>
+        <a href="https://apps.asha.org/EvidenceMaps/Articles/ArticleSummary/6ff34b6a-d718-4f52-84f7-3e49822a01d5" target="_blank" rel="noopener">افتح المصدر</a></div>
+      <div class="ref"><h4>القراءة الصوتية تحسّن الفهم</h4>
+        <p class="cite">Wood, S. G., Moxley, J. H., Tighe, E. L., &amp; Wagner, R. K. (2018). Does use of text-to-speech and related read-aloud tools improve reading comprehension for students with reading disabilities? A meta-analysis. Journal of Learning Disabilities, 51(1), 73–84.</p>
+        <p>تحليل لـ٢٢ دراسة: القراءة الصوتية حسّنت الفهم القرائي عند ذوي صعوبات القراءة (حجم أثر ٠٫٣٥). <b>استخدمناه في:</b> زر «اسمع الدرس» في كل النسخ.</p>
+        <a href="https://doi.org/10.1177/0022219416688170" target="_blank" rel="noopener">افتح المصدر</a></div>
+    </div>
+  </article>
+</section>
+
+<section class="dark" id="others">
+  <div class="wrap">
+    <div class="eyebrow">البدائل الموجودة</div>
+    <h2>أدوات تخدم كل الطلاب، وميسّر للطالب المدمج</h2>
+    <p class="lead">«غير معلن» يعني ما وجدنا الميزة في المصادر الرسمية المنشورة.</p>
+    <div class="scroll"><table class="cmp">
+      <tr><th>المعيار</th><th>ميسّر</th><th>مدرستي</th><th>معين</th><th>كليم</th></tr>
+      <tr><td>لمن صُمّم</td><td class="us">الطالب المدمج ومعلمه وولي أمره</td><td>كل طلاب ومعلمي التعليم العام</td><td>المعلم: خطط الدروس والاختبارات والأنشطة</td><td>الطالب: تحديد المستوى وتقوية المهارات</td></tr>
+      <tr><td>نسخة من الدرس لكل فئة إعاقة</td><td class="us">نعم، ٤ نسخ</td><td>لا يذكرها الدليل</td><td>غير معلن</td><td>غير معلن</td></tr>
+      <tr><td>الكفيف يسمع الدرس ويجاوب بصوته</td><td class="us">نعم</td><td>وضع للمكفوفين في أداة الوصول</td><td>غير معلن</td><td>غير معلن</td></tr>
+      <tr><td>ولي الأمر يتابع ويراسل المعلم</td><td class="us">نعم</td><td>نعم</td><td>لا ينطبق</td><td>غير معلن</td></tr>
+    </table></div>
+    <p class="src" style="color:#BFD5DA">المصادر: <a style="color:#5FD3CF" href="https://moe.gov.sa/ar/aboutus/aboutministry/RPRLibrary/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A7%D8%AA%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%8A.pdf" target="_blank" rel="noopener">دليل منصة مدرستي للمعلمين (يناير ٢٠٢٦)</a> · <a style="color:#5FD3CF" href="https://www.al-madina.com/article/998848" target="_blank" rel="noopener">صحيفة المدينة عن «معين» ومساعد مدرستي (يوليو ٢٠٢٦)</a> · <a style="color:#5FD3CF" href="https://ajel.sa/local/f338kjakqe" target="_blank" rel="noopener">صحيفة عاجل عن إطلاق «كليم» (سبتمبر ٢٠٢٤)</a> · <a style="color:#5FD3CF" href="https://moe.gov.sa/ar/updates-and-media/updates/s-pe-1443-32" target="_blank" rel="noopener">وزارة التعليم عن الدمج</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">فريق ميسّر · هاكثون الطفولة، مسار الأطفال ذوي الإعاقة · ٢٠٢٦</div></footer>
+
+<script>
+// ضع هنا رابط مقطع يوتيوب (أي شكل: watch?v= أو youtu.be أو shorts)
+const VIDEO = '';
+
+const id = (VIDEO.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(VIDEO) ? VIDEO : '');
+const watch = document.getElementById('watch'), note = document.getElementById('vnote');
+if (!id) { watch.hidden = true; note.hidden = true; }
+else {
+  watch.href = 'https://www.youtube.com/watch?v=' + id;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { note.textContent = 'المقطع متوقف لأن جهازك مضبوط على تقليل الحركة.'; }
+  else {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&playsinline=1&modestbranding=1&rel=0';
+    f.allow = 'autoplay; encrypted-media'; f.title = 'مقطع ميسّر في الخلفية'; f.tabIndex = -1;
+    document.getElementById('bg').appendChild(f);
+  }
+}
+</script>
+</body>
+</html>
