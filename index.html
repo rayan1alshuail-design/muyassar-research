@@ -45,6 +45,12 @@ section h2{font-size:clamp(26px,3.6vw,38px);margin:6px 0 10px}
 .stat b{display:block;font:800 40px "Cairo",sans-serif;color:var(--teal-d);line-height:1.2}
 .stat span{color:var(--body)}
 .src{font-size:14px;color:#5C7480;margin-top:12px}
+.player{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--navy);box-shadow:0 20px 50px rgba(21,68,90,.2)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--cream);text-align:center}
+.ph .pi{width:84px;height:84px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:34px;padding-left:6px;margin-bottom:8px}
+.ph b{font:800 24px "Cairo",sans-serif}
+.ph span{color:#BFD5DA}
 
 .cat{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px;margin-bottom:22px}
 .cat-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:10px}
@@ -58,14 +64,6 @@ section h2{font-size:clamp(26px,3.6vw,38px);margin:6px 0 10px}
 .ref p{margin:0;color:var(--body)}
 .ref a{display:inline-block;margin-top:8px;font-weight:700}
 
-.dark{background:var(--navy);color:var(--cream)}
-.dark .eyebrow{color:var(--gold)}
-.dark .lead,.dark p{color:#D7E6E9}
-.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
-.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-.cmp th{background:var(--navy);color:var(--cream);font-family:"Cairo",sans-serif}
-.cmp td.us{background:#E3F3F2;font-weight:700}
-.scroll{overflow-x:auto;border-radius:16px}
 footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -80,7 +78,7 @@ footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
     <h1>كل طالب يستاهل درس <span>يفهمه</span></h1>
     <p>ميسّر مساعد دمج صفي بالذكاء الاصطناعي: المعلم يرفع الدرس مرة، وميسّر يجهّز منه أربع نسخ لطلاب الدمج من الأول الابتدائي إلى الثالث الثانوي، ومع كل نسخة اختبار. هنا تلقى الأبحاث اللي بنينا عليها كل نسخة، والمقطع التعريفي.</p>
     <div class="btns">
-      <a class="btn b1" id="watch" href="#" target="_blank" rel="noopener">شاهد المقطع بالصوت</a>
+      <a class="btn b1" href="#video">شاهد المقطع</a>
       <a class="btn b2" href="#research">الأبحاث المستخدمة</a>
     </div>
     <p class="note" id="vnote">المقطع يشتغل في الخلفية بدون صوت.</p>
@@ -88,6 +86,13 @@ footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
 </header>
 
 <main>
+<section class="wrap" id="video">
+  <div class="eyebrow">المقطع التعريفي</div>
+  <h2>ميسّر في أقل من ثلاث دقائق</h2>
+  <div class="player" id="player">
+    <div class="ph" id="ph"><span class="pi" aria-hidden="true">▶</span><b>المقطع التعريفي</b><span>يُعرض هنا قريبًا</span></div>
+  </div>
+</section>
 <section class="wrap" id="numbers">
   <div class="eyebrow">ليش ميسّر</div>
   <h2>الأرقام اللي انطلقنا منها</h2>
@@ -130,7 +135,7 @@ footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
   </article>
 
   <article class="cat">
-    <div class="cat-h"><h3>الإعاقة البصرية</h3><span class="tag">نسخة «بصرية»</span></div>
+    <div class="cat-h"><h3>الكفيف</h3><span class="tag">نسخة «كفيف»</span></div>
     <p class="what"><b>في ميسّر:</b> الدرس يُقرأ بصوت جزء جزء، كل صورة أو جدول في الدرس له وصف بالكلام، والطالب يجاوب على الاختبار بصوته من خيارات قصيرة نطقها مختلف.</p>
     <div class="refs">
       <div class="ref"><h4>إرشادات وصف الصور في المواد التعليمية</h4>
@@ -171,35 +176,24 @@ footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
   </article>
 </section>
 
-<section class="dark" id="others">
-  <div class="wrap">
-    <div class="eyebrow">البدائل الموجودة</div>
-    <h2>أدوات تخدم كل الطلاب، وميسّر للطالب المدمج</h2>
-    <p class="lead">«غير معلن» يعني ما وجدنا الميزة في المصادر الرسمية المنشورة.</p>
-    <div class="scroll"><table class="cmp">
-      <tr><th>المعيار</th><th>ميسّر</th><th>مدرستي</th><th>معين</th><th>كليم</th></tr>
-      <tr><td>لمن صُمّم</td><td class="us">الطالب المدمج ومعلمه وولي أمره، من الابتدائي إلى الثانوي</td><td>كل طلاب ومعلمي التعليم العام</td><td>المعلم: خطط الدروس والاختبارات والأنشطة</td><td>الطالب: تحديد المستوى وتقوية المهارات</td></tr>
-      <tr><td>نسخة من الدرس لكل فئة إعاقة</td><td class="us">نعم، ٤ نسخ</td><td>لا يذكرها الدليل</td><td>غير معلن</td><td>غير معلن</td></tr>
-      <tr><td>الكفيف يسمع الدرس ويجاوب بصوته</td><td class="us">نعم</td><td>وضع للمكفوفين في أداة الوصول</td><td>غير معلن</td><td>غير معلن</td></tr>
-      <tr><td>ولي الأمر يتابع ويراسل المعلم</td><td class="us">نعم</td><td>نعم</td><td>لا ينطبق</td><td>غير معلن</td></tr>
-    </table></div>
-    <p class="src" style="color:#BFD5DA">المصادر: <a style="color:#5FD3CF" href="https://moe.gov.sa/ar/aboutus/aboutministry/RPRLibrary/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A7%D8%AA%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%8A.pdf" target="_blank" rel="noopener">دليل منصة مدرستي للمعلمين (يناير ٢٠٢٦)</a> · <a style="color:#5FD3CF" href="https://www.al-madina.com/article/998848" target="_blank" rel="noopener">صحيفة المدينة عن «معين» ومساعد مدرستي (يوليو ٢٠٢٦)</a> · <a style="color:#5FD3CF" href="https://ajel.sa/local/f338kjakqe" target="_blank" rel="noopener">صحيفة عاجل عن إطلاق «كليم» (سبتمبر ٢٠٢٤)</a> · <a style="color:#5FD3CF" href="https://moe.gov.sa/ar/updates-and-media/updates/s-pe-1443-32" target="_blank" rel="noopener">وزارة التعليم عن الدمج</a></p>
-  </div>
-</section>
+
 </main>
 
-<footer><div class="wrap">فريق ميسّر · هاكثون الطفولة، مسار الأطفال ذوي الإعاقة · ٢٠٢٦</div></footer>
+<footer><div class="wrap">فريق ميسّر · هاكاثون «طفولة ثون»، مسار دعم الأطفال ذوي الإعاقة · يناير ٢٠٢٧</div></footer>
 
 <script>
 // ضع هنا رابط مقطع يوتيوب (أي شكل: watch?v= أو youtu.be أو shorts)
 const VIDEO = '';
 
 const id = (VIDEO.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(VIDEO) ? VIDEO : '');
-const watch = document.getElementById('watch'), note = document.getElementById('vnote');
-if (!id) { watch.hidden = true; note.hidden = true; }
+const note = document.getElementById('vnote');
+if (!id) { note.hidden = true; }
 else {
-  watch.href = 'https://www.youtube.com/watch?v=' + id;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { note.textContent = 'المقطع متوقف لأن جهازك مضبوط على تقليل الحركة.'; }
+  const p = document.createElement('iframe');
+  p.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1';
+  p.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen'; p.allowFullscreen = true; p.title = 'المقطع التعريفي لميسّر';
+  const box = document.getElementById('player'); box.innerHTML = ''; box.appendChild(p);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { note.textContent = 'مقطع الخلفية متوقف لأن جهازك مضبوط على تقليل الحركة.'; }
   else {
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&playsinline=1&modestbranding=1&rel=0';
