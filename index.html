@@ -75,10 +75,10 @@ footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
   <div class="shade"></div>
   <div class="wrap">
     <div class="brand"><img src="logo.svg" alt=""><b>ميسّر</b></div>
-    <h1>كل طالب يستاهل درس <span>يفهمه</span></h1>
+    <h1>كل طالب يتعلّم <span>بطريقته</span></h1>
     <p>ميسّر مساعد دمج صفي بالذكاء الاصطناعي: المعلم يرفع الدرس مرة، وميسّر يجهّز منه أربع نسخ لطلاب الدمج من الأول الابتدائي إلى الثالث الثانوي، ومع كل نسخة اختبار. هنا تلقى الأبحاث اللي بنينا عليها كل نسخة، والمقطع التعريفي.</p>
     <div class="btns">
-      <a class="btn b1" href="#video">شاهد المقطع</a>
+      <a class="btn b1" href="#video">شاهد المقطع</a><a class="btn b2" href="https://muyassar.onrender.com/">جرّب ميسّر</a>
       <a class="btn b2" href="#research">الأبحاث المستخدمة</a>
     </div>
     <p class="note" id="vnote">المقطع يشتغل في الخلفية بدون صوت.</p>
@@ -140,7 +140,7 @@ footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
     <div class="refs">
       <div class="ref"><h4>إرشادات وصف الصور في المواد التعليمية</h4>
         <p class="cite">NCAM (WGBH) &amp; DIAGRAM Center (Benetech). Image Description Guidelines; Guidelines for Describing STEM Images.</p>
-        <p>إرشادات مبنية على تجارب مع طلاب ومختصين مكفوفين: الوصف يكون قصيراً، مرتباً من العام للتفصيل، ويركز على المعلومة اللي تحملها الصورة. <b>استخدمناه في:</b> طريقة كتابة «وصف الصور» داخل نسخة البصرية، ومنع عبارات مثل «انظر إلى الشكل».</p>
+        <p>إرشادات مبنية على تجارب مع طلاب ومختصين مكفوفين: الوصف يكون قصيراً، مرتباً من العام للتفصيل، ويركز على المعلومة اللي تحملها الصورة. <b>استخدمناه في:</b> طريقة كتابة «وصف الصور» داخل نسخة الكفيف، ومنع عبارات مثل «انظر إلى الشكل».</p>
         <a href="https://www.wgbh.org/foundation/services/ncam/tools-resources/effective-practices-for-description-of-science-content-guidelines-for-describing-stem-images" target="_blank" rel="noopener">افتح المصدر</a></div>
     </div>
   </article>
@@ -183,7 +183,7 @@ footer{padding:40px 0 60px;color:#5C7480;font-size:14px}
 
 <script>
 // ضع هنا رابط مقطع يوتيوب (أي شكل: watch?v= أو youtu.be أو shorts)
-const VIDEO = '';
+const VIDEO = 'https://youtu.be/66wQ0ZlTQ6M';
 
 const id = (VIDEO.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(VIDEO) ? VIDEO : '');
 const note = document.getElementById('vnote');
