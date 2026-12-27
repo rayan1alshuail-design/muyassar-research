@@ -196,8 +196,23 @@ else {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { note.textContent = 'مقطع الخلفية متوقف لأن جهازك مضبوط على تقليل الحركة.'; }
   else {
     const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&playsinline=1&modestbranding=1&rel=0';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&playsinline=1&modestbranding=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
     f.allow = 'autoplay; encrypted-media'; f.title = 'مقطع ميسّر في الخلفية'; f.tabIndex = -1;
+    // الخلفية تظهر بعد ما يبدأ المقطع فعلاً، عشان ما تطلع رسالة خطأ من يوتيوب ورا العنوان
+    f.style.opacity = 0; f.style.transition = 'opacity .8s'; note.hidden = true;
+    let heard = false;
+    const reveal = () => { f.style.opacity = 1; note.hidden = false; };
+    addEventListener('message', e => {
+      if (e.source !== f.contentWindow) return;
+      heard = true;
+      let d; try { d = JSON.parse(e.data); } catch { return; }
+      const st = d.event === 'onStateChange' ? d.info : d.info && d.info.playerState;
+      if (st === 1) reveal();
+    });
+    f.onload = () => {
+      const hello = setInterval(() => { if (heard) return clearInterval(hello); f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); }, 300);
+      setTimeout(() => { if (!heard) { clearInterval(hello); reveal(); } }, 7000);
+    };
     document.getElementById('bg').appendChild(f);
   }
 }
